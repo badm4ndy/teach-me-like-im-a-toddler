@@ -1,0 +1,91 @@
+{
+  "title": "What is a home lab?",
+  "cover": ["🌳", {"pic": "🏠", "size": "big"}, {"pic": "🖥️", "size": "small"}],
+  "pages": [
+    {
+      "say": "You're watching a movie on your phone. But the movie isn't in there.",
+      "again": "Your phone is like a window. The movie is on the other side of it.",
+      "draw": [{"pic": "🍿", "size": "small"}, {"pic": "📱", "size": "big"}]
+    },
+    {
+      "say": "It's in another computer, far away. Your phone just asks for it.",
+      "draw": [{"pic": "📱", "size": "small"}, {"pic": "✉️", "size": "small", "up": true}, "⛰️", {"pic": "🖥️", "size": "medium"}]
+    },
+    {
+      "say": "That kind of computer is called a server. It serves you things.",
+      "again": "A server is like a waiter. You ask for a movie, and it brings you the movie.",
+      "draw": [{"pic": "🖥️", "size": "big"}, {"pic": "🍽️", "size": "small"}]
+    },
+    {
+      "say": "People say their photos are in the cloud. Where are they really?",
+      "draw": [{"pic": "📷", "size": "small"}, {"pic": "☁️", "up": true}],
+      "guess": [
+        {"text": "Up in the sky", "pic": "🌤️", "then": "The sky is busy with rain. The cloud is really big buildings full of servers."},
+        {"text": "In a building full of servers", "pic": "🏢", "right": true, "then": "The cloud is just buildings full of servers. They belong to big companies."},
+        {"text": "Only in your phone", "pic": "📱", "then": "Some are in there too. But the cloud ones are in big buildings full of servers."}
+      ]
+    },
+    {
+      "say": "Those companies keep your things for you. They also make the rules.",
+      "draw": [{"pic": "🏢", "size": "big"}, {"pic": "📜", "size": "small"}, {"pic": "💵", "size": "small"}]
+    },
+    {
+      "say": "But here's a secret. A server is just a computer. You can have one at home.",
+      "draw": [{"pic": "🤫", "size": "big"}]
+    },
+    {
+      "say": "That's a home lab! It's a computer at home that does jobs for your house.",
+      "again": "It's like having your very own waiter, and he lives at your house.",
+      "draw": [{"pic": "☀️", "size": "small", "up": true}, {"pic": "🏠", "size": "big"}, "🖥️"]
+    },
+    {
+      "say": "What kind of computer do you need to start?",
+      "draw": ["🤔"],
+      "guess": [
+        {"text": "A giant fancy one", "pic": "🚀", "then": "Some people build those for fun. But an old laptop is enough to start."},
+        {"text": "An old laptop", "pic": "💻", "right": true, "then": "An old laptop is plenty. Lots of people start with one nobody uses any more."},
+        {"text": "A robot", "pic": "🤖", "then": "That would be amazing. But an old laptop is enough to start."}
+      ]
+    },
+    {
+      "say": "It can keep all your own movies and play them on your TV.",
+      "draw": [{"pic": "🎬", "size": "small"}, {"pic": "📺", "size": "big"}, {"pic": "🛋️", "size": "medium"}]
+    },
+    {
+      "say": "It can stop lots of ads, on every screen in the house.",
+      "again": "It's like a guard at your front door who turns the ads away.",
+      "draw": [{"pic": "📱", "size": "small"}, {"pic": "💂", "size": "big"}, {"pic": "💻", "size": "small"}]
+    },
+    {
+      "say": "The power went out! What does your home lab do?",
+      "night": true,
+      "draw": [{"pic": "🏠", "size": "medium"}, {"pic": "🌙", "size": "small", "up": true}],
+      "guess": [
+        {"text": "It keeps going", "pic": "💪", "then": "It needs electricity, just like a lamp. It stops until the lights come back."},
+        {"text": "It goes to sleep", "pic": "😴", "right": true, "then": "No power, no server. Your movies wait until the lights come back."},
+        {"text": "It flies away", "pic": "🎈", "then": "It stays right where you left it. It just stops until the lights come back."}
+      ]
+    },
+    {
+      "say": "It's yours, so you're the boss. That means you're also the one who fixes it.",
+      "draw": [{"pic": "👑", "size": "medium"}, {"pic": "🧰", "size": "medium"}]
+    },
+    {
+      "say": "And computers break sometimes. So keep a second copy of the things you love.",
+      "draw": [{"pic": "🧸", "size": "medium"}, {"pic": "🧸", "size": "medium"}]
+    }
+  ],
+  "remember": "A home lab is your own computer, at home, doing jobs that big companies usually do for you.",
+  "more": [
+    {"text": "How to start one", "pic": "💻"},
+    {"text": "How it stops the ads", "pic": "💂"},
+    {"text": "How to keep your stuff safe", "pic": "🔒"}
+  ],
+  "sources": [
+    {"title": "Red Hat", "url": "https://www.redhat.com/en/blog/building-home-lab"},
+    {"title": "It's FOSS", "url": "https://itsfoss.com/self-hosting-starting-projects/"},
+    {"title": "Jellyfin", "url": "https://jellyfin.org/"},
+    {"title": "Pi-hole", "url": "https://docs.pi-hole.net/"},
+    {"title": "CISA", "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data"}
+  ]
+}

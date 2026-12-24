@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teach Me Like I'm a Toddler</title>
+<style>
+:root{--ink:#3b2b3f;--yolk:#ffcb3d;--sky:#bfe6f7;--ground:#fdf3cf;--edge:#e3cf8f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:"Bookman Old Style","Century Schoolbook","New Century Schoolbook",Georgia,serif;transition:background-color .5s;overflow-x:hidden}
+#book{min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden}
+header{display:flex;align-items:center;justify-content:center;height:68px;position:relative;flex:none}
+#back{position:absolute;left:14px;width:48px;height:48px;font-size:26px;background:none;border:0;border-radius:50%}
+#dots{display:flex;gap:6px}
+#dots i{width:9px;height:9px;border-radius:50%;background:#ffffffa6;transition:.3s}
+#dots i.on{background:var(--yolk);box-shadow:0 0 0 2px var(--ink)}
+/* the drawings stand on the hill, the words are written on it */
+#scene{height:clamp(130px,37dvh,380px);flex:none;display:flex;justify-content:center;align-items:flex-end;position:relative;z-index:1;margin-bottom:-26px;padding:0 5vw}
+#scene.low{height:clamp(110px,25dvh,250px)}
+#scene>*{width:min(calc(var(--s)*24dvh),calc(var(--s)*88vw/var(--all)));flex:none;display:grid;place-items:center;margin-bottom:calc(var(--s)*-1.3dvh)}
+#scene.low>*{width:min(calc(var(--s)*17dvh),calc(var(--s)*80vw/var(--all)))}
+#scene img{display:block;width:100%}
+#scene .up{align-self:flex-start}
+#scene .plain{container-type:inline-size;aspect-ratio:1}
+#scene .plain span{font-size:76cqw;line-height:1}
+#ground{flex:1;display:flex;flex-direction:column;background:var(--ground);margin:0 -8vw;padding:46px calc(8vw + 22px) max(22px,env(safe-area-inset-bottom));border-radius:50% 50% 0 0/54px 54px 0 0;transition:background-color .5s}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:800px;margin:0 auto;text-align:center}
+#kicker{margin:0 0 8px;font-size:21px;font-style:italic}
+h1{font-weight:400;font-size:clamp(29px,6.6vw,46px);line-height:1.27;margin:0;outline:0}
+h1 span{display:block;text-wrap:balance}
+.cover h1{font-size:clamp(42px,10vw,76px);line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:4px solid #7a4bb0;outline-offset:4px;border-radius:12px}
+#boxes{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:26px}
+#boxes:empty{display:none}
+.box{flex:1 1 170px;max-width:244px;min-height:128px;padding:12px 14px 16px;border:0;border-radius:26px!important;background:#fff;box-shadow:0 6px 0 var(--edge);font-size:22px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s,background-color .2s}
+.box:hover{transform:translateY(-4px)}
+.box img{width:76px;display:block}
+.box .emoji{font-size:48px;line-height:1.3}
+.box.on{background:var(--yolk);transform:scale(1.04)}
+footer{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding-top:14px}
+#next{width:158px;height:114px;padding:0;border:0;background:#fff;border-radius:58% 42% 55% 45%/52% 58% 42% 48%!important;display:grid;place-items:center;transition:transform .2s}
+#next:hover{transform:scale(1.05) rotate(-2deg)}
+#next span{display:grid;place-items:center;width:78px;height:78px;border-radius:50%;background:var(--yolk);font-size:20px}
+#quiet{background:none;border:0;min-height:48px;padding:8px 16px;font-size:19px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+#small{margin:0;font-size:16px;line-height:1.5;text-align:center;max-width:680px}
+#small a{color:inherit}
+[hidden]{display:none!important}
+.night header{color:#fff}
+.night #scene{background:radial-gradient(circle,#fff 1.6px,transparent 2.4px) 0 0/97px 71px,radial-gradient(circle,#ffe9a8 2px,transparent 3px) 38px 26px/143px 109px}
+.turn main{animation:turn .45s cubic-bezier(.2,.8,.3,1)}
+.turnback main{animation:turnback .45s cubic-bezier(.2,.8,.3,1)}
+.turn #scene>*,.turnback #scene>*{animation:pop .5s cubic-bezier(.3,1.5,.5,1) backwards;animation-delay:calc(var(--i)*.11s + .08s);transform-origin:50% 90%}
+@keyframes turn{from{opacity:0;transform:translateX(70px)}}
+@keyframes turnback{from{opacity:0;transform:translateX(-70px)}}
+@keyframes pop{from{opacity:0;transform:scale(.3) translateY(30px)}}
+@media (max-width:480px){#boxes{gap:11px;margin-top:20px}.box{flex-basis:100%;max-width:none;min-height:70px;flex-direction:row;justify-content:flex-start;gap:12px;text-align:left;padding:7px 16px}.box img{width:56px}.box .emoji{font-size:36px}}
+@media (max-height:700px){header{height:56px}#scene{height:28dvh}#scene.low{height:20dvh}#scene>*{width:min(calc(var(--s)*17dvh),calc(var(--s)*88vw/var(--all)))}#scene.low>*{width:min(calc(var(--s)*13dvh),calc(var(--s)*80vw/var(--all)))}#ground{padding-top:36px}#next{width:132px;height:96px}#next span{width:68px;height:68px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="book">
+  <header><button id="back" type="button" aria-label="Go back a page">←</button><div id="dots" aria-hidden="true"></div></header>
+  <div id="scene" aria-hidden="true"></div>
+  <div id="ground">
+    <main><p id="kicker"></p><h1 id="say" tabindex="-1"></h1><div id="boxes"></div></main>
+    <footer><button id="next" type="button"><span></span></button><button id="quiet" type="button"></button><p id="small"></p></footer>
+  </div>
+</div>
+<script>
+const story = /*STORY*/null;
+// The sky is always blue. The hill changes colour.
+//             sky        hill       box edge
+const DAYS = [['#bfe6f7', '#fdf3cf', '#e8d495'], ['#bfe6f7', '#ffe6da', '#eebfa8'], ['#bfe6f7', '#e2f5dc', '#b3d8a6'], ['#bfe6f7', '#eee4fb', '#c9b3e8'], ['#bfe6f7', '#ffedb0', '#e6c867']];
+const NIGHT = ['#34305f', '#efeafb', '#c3b6e6'];
+const SIZE = { small: .62, medium: 1, big: 1.55 };
+const $ = id => document.getElementById(id);
+const last = story.pages.length + 2;                     // cover, the pages, the thing to remember, the end
+const guesses = story.pages.map(() => undefined);        // undefined: not reached. null: "no idea".
+const again = new Set();
+let at = 0, side = '', wanted;                           // side: '', 'reply', 'again' or 'done'
+
+document.title = story.title;
+$('dots').append(...Array.from({ length: last + 1 }, () => document.createElement('i')));
+
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  parent.append(el); return el;
+}
+
+function picture(parent, pic) {
+  if (story.pics[pic]) Object.assign(add(parent, 'img'), { src: story.pics[pic], alt: '' });
+  else add(parent, 'span', pic, 'emoji').setAttribute('aria-hidden', 'true');
+}
+
+function view() {
+  const page = story.pages[at - 1];
+  if (side === 'done') return { draw: story.cover, kicker: 'The end.', say: story.live ? (wanted == null ? 'You can close the book now.' : "Good pick. I'll go and write that one.") : (wanted == null ? 'You can close the book now.' : 'Copied. Now paste it to your AI.') };
+  if (at === 0) return { draw: story.cover, kicker: "Teach me like I'm a toddler:", say: story.title, next: 'open' };
+  if (at === last - 1) return { draw: story.cover, kicker: 'If you only remember one thing:', say: story.remember, next: 'next' };
+  if (at === last) return { draw: story.cover, kicker: 'The end.', say: 'Want another chapter?', boxes: story.more, quiet: "That's enough for now", small: true };
+  if (side === 'reply') {
+    const box = page.guess[guesses[at - 1]], right = page.guess.find(g => g.right);
+    return { draw: [{ pic: right.pic || page.draw[0].pic, size: 'big' }], kicker: !box ? "Here's the secret:" : box.right ? 'You got it!' : 'Good guess!', say: (box || right).then, next: 'next' };
+  }
+  if (side === 'again') return { draw: page.draw, kicker: 'Another way to say it:', say: page.again, next: 'next' };
+  if (page.guess) return { draw: page.draw, kicker: 'Take a guess!', say: page.say, boxes: page.guess, picked: guesses[at - 1], quiet: 'no idea!' };
+  return { draw: page.draw, say: page.say, next: 'next', quiet: page.again && 'say it another way' };
+}
+
+function show(way) {
+  const v = view(), night = at > 0 && at < last - 1 && story.pages[at - 1].night;
+  ['--sky', '--ground', '--edge'].forEach((n, i) => document.documentElement.style.setProperty(n, (night ? NIGHT : DAYS[at % DAYS.length])[i]));
+  [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i <= at));
+
+  $('scene').replaceChildren();
+  $('scene').className = v.boxes ? 'low' : '';
+  $('scene').style.setProperty('--all', v.draw.reduce((sum, d) => sum + SIZE[d.size], 0));
+  v.draw.forEach((d, i) => {
+    const holder = add($('scene'), 'div', '', (d.up ? 'up ' : '') + (story.pics[d.pic] ? '' : 'plain'));
+    holder.style.setProperty('--s', SIZE[d.size]); holder.style.setProperty('--i', i);
+    picture(holder, d.pic);
+  });
+
+  $('kicker').textContent = v.kicker || ''; $('kicker').hidden = !v.kicker;
+  $('say').replaceChildren();
+  v.say.split(/(?<=[.!?]) +(?=[A-Z0-9])/).forEach(line => { add($('say'), 'span', line); $('say').append(' '); });   // one sentence, one line
+
+  $('boxes').replaceChildren();
+  (v.boxes || []).forEach((b, i) => {
+    const box = add($('boxes'), 'button', '', 'box' + (v.picked === i ? ' on' : ''));
+    box.type = 'button';
+    if (b.pic) picture(box, b.pic);
+    add(box, 'span', b.text);
+    box.onclick = () => choose(i, box);
+  });
+  $('next').hidden = !v.next; $('next').firstElementChild.textContent = v.next || '';
+  $('quiet').hidden = !v.quiet; $('quiet').textContent = v.quiet || '';
+  $('back').hidden = side === 'done' || at === 0;
+
+  $('small').replaceChildren(); $('small').hidden = !v.small;
+  if (v.small) {
+    $('small').append('Checked with ');
+    story.sources.forEach((s, i) => { if (i) $('small').append(', '); link(s.title, s.url); });
+    $('small').append('. Drawings by '); link('OpenMoji', 'https://openmoji.org');
+    $('small').append(', '); link('CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0/'); $('small').append('.');
+  }
+
+  const book = $('book');
+  book.className = ''; void book.offsetWidth;
+  book.className = [way, night && 'night', at === 0 && 'cover'].filter(Boolean).join(' ');
+  scrollTo(0, 0); if (way) $('say').focus({ preventScroll: true });
+}
+
+function link(text, url) {
+  if (!url) return $('small').append(text);
+  Object.assign(add($('small'), 'a', text), { href: url, target: '_blank', rel: 'noopener' });
+}
+
+function choose(i, box) {
+  if (box) document.querySelectorAll('.box').forEach(b => { b.classList.toggle('on', b === box); b.disabled = true; });
+  setTimeout(() => {
+    if (at === last) return finish(i);
+    guesses[at - 1] = i; side = 'reply'; show('turn');
+  }, box ? 380 : 0);
+}
+
+async function finish(i) {
+  wanted = i;
+  if (story.live) {
+    const body = { guesses: story.pages.flatMap((p, n) => p.guess ? [guesses[n] ?? null] : []), again: [...again], more: i };
+    try {
+      if ((await fetch(location.pathname, { method: 'POST', body: JSON.stringify(body) })).ok) { side = 'done'; return show('turn'); }
+    } catch {}
+    story.live = false;                                  // nobody is listening any more, so copy it instead
+  }
+  if (i !== null) {
+    const text = `I just read "${story.title}". Next chapter, please: ${story.more[i].text}`;
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = text; document.body.append(t); t.select();
+      const ok = document.execCommand('copy'); t.remove();
+      if (!ok) prompt('Copy this and paste it to your AI:', text);
+    }
+  }
+  side = 'done'; show('turn');
+}
+
+$('quiet').onclick = () => {
+  if (at === last || story.pages[at - 1].guess) return choose(null);
+  again.add(at - 1); side = 'again'; show('turn');
+};
+$('next').onclick = () => { side = ''; at++; show('turn'); };
+$('back').onclick = () => {
+  if (side) side = '';
+  else { at--; side = at > 0 && at < last - 1 && guesses[at - 1] !== undefined ? 'reply' : ''; }
+  show('turnback');
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' && !$('next').hidden) $('next').click();
+  if (e.key === 'ArrowLeft' && !$('back').hidden) $('back').click();
+});
+show();
+</script>
+</body>
+</html>
